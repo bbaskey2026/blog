@@ -1,0 +1,17 @@
+/* Design tokens for shadcn-style UI primitives (pure CSS variables, no Tailwind) */
+:root {
+  --ui-background: #ffffff;
+  --ui-foreground: #0f172a;
+  --ui-card: #ffffff;
+  --ui-card-foreground: #0f172a;
+  --ui-primary: #1a8917;
+  --ui-primary-foreground: #ffffff;
+  --ui-secondary: #f1f5f9;
+  --ui-secondary-foreground: #0f172a;
+  --ui-muted: #f8fafc;
+  --ui-muted-foreground: #64748b;
+  --ui-border: #e2e8f0;
+  --ui-destructive: #dc2626;
+  --ui-destructive-foreground: #ffffff;
+  --ui-radius: 0.5rem;
+}

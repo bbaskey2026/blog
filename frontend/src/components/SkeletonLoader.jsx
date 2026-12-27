@@ -1,79 +1,72 @@
 import React from "react";
-import "./SkeletonLoader.css";
-
-export const SkeletonBlock = ({ width = "100%", height = "16px", borderRadius = "6px", style = {} }) => (
-  <div
-    className="skeleton-shimmer"
-    style={{ width, height, borderRadius, ...style }}
-    aria-hidden="true"
-  />
-);
+import { Box, Grid, Skeleton, Stack } from "@mui/material";
 
 export const BlogListSkeleton = () => (
-  <div className="skeleton-list-wrapper" aria-busy="true" aria-label="Loading blogs">
-    {/* Featured card skeleton */}
-    <div className="skeleton-featured-card">
-      <SkeletonBlock height="240px" borderRadius="12px" />
-      <div className="skeleton-featured-body">
-        <div className="skeleton-author-row">
-          <SkeletonBlock width="36px" height="36px" borderRadius="50%" />
-          <SkeletonBlock width="140px" height="14px" />
-        </div>
-        <SkeletonBlock width="85%" height="26px" />
-        <SkeletonBlock width="100%" height="14px" />
-        <SkeletonBlock width="70%" height="14px" />
-      </div>
-    </div>
+  <Box sx={{ maxWidth: 1120, mx: "auto", my: 3, px: 2.5 }} aria-busy="true" aria-label="Loading blogs">
+    <Grid container spacing={3} sx={{ mb: 4, p: 2, border: "1px solid #eef0f3", borderRadius: 3 }}>
+      <Grid size={{ xs: 12, md: 6 }}>
+        <Skeleton variant="rounded" height={240} />
+      </Grid>
+      <Grid size={{ xs: 12, md: 6 }}>
+        <Stack spacing={1.5} justifyContent="center" height="100%">
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            <Skeleton variant="circular" width={36} height={36} />
+            <Skeleton variant="text" width={140} />
+          </Stack>
+          <Skeleton variant="text" width="85%" height={36} />
+          <Skeleton variant="text" width="100%" />
+          <Skeleton variant="text" width="70%" />
+        </Stack>
+      </Grid>
+    </Grid>
 
-    {/* Story cards grid skeleton */}
-    <div className="skeleton-stories-grid">
+    <Grid container spacing={3}>
       {Array.from({ length: 6 }).map((_, idx) => (
-        <div key={idx} className="skeleton-story-card">
-          <SkeletonBlock height="170px" borderRadius="10px" />
-          <div className="skeleton-story-body">
-            <div className="skeleton-author-row">
-              <SkeletonBlock width="28px" height="28px" borderRadius="50%" />
-              <SkeletonBlock width="110px" height="12px" />
-            </div>
-            <SkeletonBlock width="90%" height="20px" />
-            <SkeletonBlock width="100%" height="13px" />
-            <SkeletonBlock width="65%" height="13px" />
-          </div>
-        </div>
+        <Grid key={idx} size={{ xs: 12, sm: 6, md: 4 }}>
+          <Stack spacing={1.5} sx={{ p: 1.75, border: "1px solid #eef0f3", borderRadius: 3 }}>
+            <Skeleton variant="rounded" height={170} />
+            <Stack direction="row" spacing={1} alignItems="center">
+              <Skeleton variant="circular" width={28} height={28} />
+              <Skeleton variant="text" width={110} />
+            </Stack>
+            <Skeleton variant="text" width="90%" height={28} />
+            <Skeleton variant="text" width="100%" />
+          </Stack>
+        </Grid>
       ))}
-    </div>
-  </div>
+    </Grid>
+  </Box>
 );
 
 export const BlogDetailSkeleton = () => (
-  <div className="skeleton-detail-wrapper" aria-busy="true" aria-label="Loading blog">
-    <SkeletonBlock width="80px" height="32px" borderRadius="6px" style={{ marginBottom: 20 }} />
-    <SkeletonBlock width="75%" height="36px" style={{ marginBottom: 16 }} />
-    <div className="skeleton-author-row" style={{ marginBottom: 24 }}>
-      <SkeletonBlock width="40px" height="40px" borderRadius="50%" />
-      <SkeletonBlock width="260px" height="16px" />
-    </div>
-    <SkeletonBlock width="100%" height="320px" borderRadius="10px" style={{ marginBottom: 24 }} />
-    <SkeletonBlock width="100%" height="16px" style={{ marginBottom: 12 }} />
-    <SkeletonBlock width="95%" height="16px" style={{ marginBottom: 12 }} />
-    <SkeletonBlock width="88%" height="16px" style={{ marginBottom: 24 }} />
-    <SkeletonBlock width="100%" height="110px" borderRadius="8px" />
-  </div>
+  <Box sx={{ maxWidth: 900, mx: "auto", p: 2.5 }} aria-busy="true" aria-label="Loading blog">
+    <Skeleton variant="rounded" width={80} height={32} sx={{ mb: 2.5 }} />
+    <Skeleton variant="text" width="75%" height={46} sx={{ mb: 2 }} />
+    <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 3 }}>
+      <Skeleton variant="circular" width={40} height={40} />
+      <Skeleton variant="text" width={260} />
+    </Stack>
+    <Skeleton variant="rounded" width="100%" height={320} sx={{ mb: 3 }} />
+    <Skeleton variant="text" width="100%" />
+    <Skeleton variant="text" width="95%" />
+    <Skeleton variant="text" width="88%" sx={{ mb: 3 }} />
+    <Skeleton variant="rounded" width="100%" height={110} />
+  </Box>
 );
 
 export const AuthBlogListSkeleton = () => (
-  <div className="skeleton-auth-list" aria-busy="true" aria-label="Loading your blogs">
-    <SkeletonBlock width="220px" height="20px" style={{ marginBottom: 16 }} />
+  <Stack spacing={2} aria-busy="true" aria-label="Loading your blogs">
+    <Skeleton variant="text" width={220} height={28} />
     {Array.from({ length: 3 }).map((_, idx) => (
-      <div key={idx} className="skeleton-auth-card">
-        <SkeletonBlock width="65%" height="22px" />
-        <SkeletonBlock width="80px" height="14px" />
-        <SkeletonBlock width="240px" height="14px" />
-        <div style={{ display: "flex", gap: "10px", marginTop: "6px" }}>
-          <SkeletonBlock width="76px" height="34px" borderRadius="6px" />
-          <SkeletonBlock width="86px" height="34px" borderRadius="6px" />
-        </div>
-      </div>
+      <Stack key={idx} spacing={1} sx={{ p: 2.25, border: "1px solid #eef0f3", borderRadius: 2.5 }}>
+        <Skeleton variant="text" width="65%" height={30} />
+        <Skeleton variant="text" width={80} />
+        <Skeleton variant="text" width={240} />
+        <Stack direction="row" spacing={1.5} sx={{ pt: 0.5 }}>
+          <Skeleton variant="rounded" width={76} height={34} />
+          <Skeleton variant="rounded" width={86} height={34} />
+        </Stack>
+      </Stack>
     ))}
-  </div>
+  </Stack>
 );

@@ -390,6 +390,18 @@ body {
 }
 
 @media (max-width: 768px) {
+  .medium-container {
+    padding: 0 14px;
+  }
+
+  .main-content {
+    padding: 24px 0;
+  }
+
+  .featured-section {
+    margin-bottom: 40px;
+  }
+
   .hero-title {
     font-size: 2.5rem;
   }

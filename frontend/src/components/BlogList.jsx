@@ -1,7 +1,7 @@
 // src/pages/HomePage.jsx
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Heart,Pencil, MessageCircle, Eye, User, Globe ,Star} from "lucide-react"; // Lucide icons
+import { Heart, MessageCircle, Eye, User, Star } from "lucide-react"; // Lucide icons
 import { BlogListSkeleton } from "./SkeletonLoader";
 import './BlogList.css';
 
@@ -95,25 +95,6 @@ const HomePage = () => {
 
   return (
     <div className="medium-container">
-      {/* Hero Section */}
-      <header className="hero-section">
-        <div className="hero-content">
-          <h1 className="hero-title">MyBlog</h1>
-          <p className="hero-subtitle">
-            A place to read, write, and deepen your understanding
-          </p>
-          <div className="hero-cta">
-            <Link to="/create-blog" className="cta-button primary">
-            <Pencil size={20}/>
-              Start Writing
-            </Link>
-            <Link to="/explore" className="cta-button secondary">
-             <Globe size={20}/> Explore
-            </Link>
-          </div>
-        </div>
-      </header>
-
       {/* Main Content */}
       <main className="main-content">
         {loading && blogs.length === 0 ? (

@@ -1,0 +1,1 @@
+export { appMuiTheme } from "./muiTheme";
