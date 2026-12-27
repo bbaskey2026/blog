@@ -1,4 +1,12 @@
 node_modules/
-.env
+# Local environment and credential files
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
 middleware/uploads/
 *.log

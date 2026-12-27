@@ -11,6 +11,16 @@ node_modules
 dist
 dist-ssr
 *.local
+# Local environment and credential files
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+coverage
 
 # Editor directories and files
 .vscode/*
