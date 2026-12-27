@@ -20,6 +20,6 @@ npm run vercel:deploy
 
 In the backend project's Vercel Environment Variables, configure `MONGO_URI` and a newly generated `JWT_SECRET`. Set `JWT_EXPIRES_IN`, `ADMIN_EMAILS`, and `NODE_ENV=production` as needed. Do not commit `.env` files.
 
-In the frontend project's Vercel Environment Variables, set `VITE_API_URL` to the backend deployment origin, for example `https://your-backend.vercel.app` (without a trailing slash), then redeploy the frontend.
+The frontend API client defaults to `https://blog-3xza.vercel.app` in production. To use a different backend, set `VITE_API_URL` in the frontend project's Vercel Environment Variables to the backend deployment origin (without a trailing slash), then redeploy the frontend.
 
 Blog uploads currently use local disk storage. Vercel's function filesystem is not persistent, so use an object-storage provider before relying on uploads in production.
