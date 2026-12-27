@@ -1,5 +1,5 @@
 import React, { useState, useContext } from "react";
-import axios from "axios";
+import api from "../utils/api.js";
 import { AuthContext } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 //import './Register.css'; // optional for external CSS
@@ -19,7 +19,7 @@ const Register = () => {
     setLoading(true);
     setError("");
     try {
-      const res = await axios.post("http://localhost:5000/api/auth/register", { name, email, password,
+      const res = await api.post("/api/auth/register", { name, email, password,
          interestedTopics:interestedTopics,
        });
       login(res.data); // set user context and redirect

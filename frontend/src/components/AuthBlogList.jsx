@@ -3,7 +3,7 @@ import { Edit, Eye, Trash } from "lucide-react";
 
 import { useContext, useState, useEffect } from "react";
 import { AuthContext } from "../context/AuthContext";
-import axios from "axios";
+import api from "../utils/api.js";
 import { AuthBlogListSkeleton } from "./SkeletonLoader";
 import "./AuthBlogList.css";
 
@@ -20,8 +20,8 @@ const AuthBlogList = () => {
     const fetchBlogs = async () => {
       setLoading(true);
       try {
-        const response = await axios.get(
-          "http://localhost:5000/api/blogs/user-blogs",
+        const response = await api.get(
+          "/api/blogs/user-blogs",
           { headers: { Authorization: `Bearer ${token}` } }
         );
 
@@ -56,7 +56,7 @@ const AuthBlogList = () => {
 const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this blog?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/blogs/${id}`,
+        await api.delete(`/api/blogs/${id}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
         setBlogs(blogs.filter((blog) => blog._id !== id));

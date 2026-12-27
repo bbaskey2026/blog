@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "vercel:deploy": "npx vercel --prod"
   },
   "dependencies": {
     "@codemirror/basic-setup": "^0.20.0",

@@ -4,7 +4,7 @@ import { Plus, X, Image, Video, Settings, Globe, Save, Code, Quote,File } from "
 import "./CreateBlog.css";
 import { useContext } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import axios from "axios";
+import api from "../utils/api.js";
 import { AuthContext } from "../context/AuthContext";
 import  CodeMirror  from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
@@ -77,7 +77,7 @@ const [blockQuotes, setQuotes] = useState([""]); // Each string is a blockquote
         setIsLoading(true);
         console.log(`Fetching blog with ID: ${blogId}`);
         
-        const res = await axios.get(`http://localhost:5000/api/blogs/user-blogs/${blogId}`, {
+        const res = await api.get(`/api/blogs/user-blogs/${blogId}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -491,8 +491,8 @@ const removeFileBlock = (idx) => {
       if (blogId) {
         // Update existing blog
         console.log(`Updating blog with ID: ${blogId}`);
-        response = await axios.put(
-          `http://localhost:5000/api/blogs/${blogId}`,
+        response = await api.put(
+          `/api/blogs/${blogId}`,
           payload,
           {
             headers: {
@@ -506,8 +506,8 @@ const removeFileBlock = (idx) => {
       } else {
         // Create new blog
         console.log("Creating new blog");
-        response = await axios.post(
-          "http://localhost:5000/api/blogs/create-new-blogs",
+        response = await api.post(
+          "/api/blogs/create-new-blogs",
           payload,
           {
             headers: {

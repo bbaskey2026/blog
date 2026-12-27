@@ -1,15 +1,14 @@
 import app from "./app.js";
 import { env } from "./config/env.js";
-import { connectDB } from "./config/db.js";
-import { ensureTextIndex, logger } from "./utils/index.js";
+import { initializeDatabase } from "./config/database.js";
+import { logger } from "./utils/index.js";
 
 /**
  * Bootstraps the database connection, ensures indexes, and starts the HTTP server.
  */
 async function startServer() {
   try {
-    await connectDB(env.mongoUri);
-    await ensureTextIndex();
+    await initializeDatabase();
 
     app.listen(env.port, () => {
       logger.info(`Server running on http://localhost:${env.port}`, {

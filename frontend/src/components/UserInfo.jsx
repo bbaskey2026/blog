@@ -1,6 +1,6 @@
 import React, { useContext, useState, useEffect } from "react";
 import { AuthContext } from "../context/AuthContext";
-import axios from "axios";
+import api from "../utils/api.js";
 import { Pen, Save, X } from "lucide-react";
 import './UserInfo.css';
 
@@ -20,8 +20,8 @@ const UserInfo = () => {
 
       setLoading(true);
       try {
-        const response = await axios.get(
-          "http://localhost:5000/api/auth/me",
+        const response = await api.get(
+          "/api/auth/me",
           { headers: { Authorization: `Bearer ${token}` } }
         );
 
@@ -52,8 +52,8 @@ const UserInfo = () => {
     setMessage("");
 
     try {
-      const response = await axios.put(
-        "http://localhost:5000/api/auth/update-profile",
+      const response = await api.put(
+        "/api/auth/update-profile",
         { name: name.trim(), bio: bio.trim() },
         { headers: { Authorization: `Bearer ${token}` } }
       );

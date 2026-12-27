@@ -1,6 +1,6 @@
 // src/components/PublicBlogs.jsx
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../utils/api.js";
 import { useParams, useNavigate } from "react-router-dom";
 
 const PublicBlogs = () => {
@@ -15,8 +15,8 @@ const PublicBlogs = () => {
     setLoading(true);
     setError("");
     try {
-      const response = await axios.get(
-        `http://localhost:5000/api/blogs/public?sortBy=${category || "trending"}&page=1&limit=10`
+      const response = await api.get(
+        `/api/blogs/public?sortBy=${category || "trending"}&page=1&limit=10`
       );
 
       if (response.data.success) {

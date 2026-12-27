@@ -4,6 +4,7 @@ import helmet from "helmet";
 import cors from "cors";
 import compression from "compression";
 import { env } from "./config/env.js";
+import { initializeDatabase } from "./config/database.js";
 import { apiLimiter, errorHandler, notFound } from "./middlewares/index.js";
 import { adminRoutes, authRoutes, blogRoutes } from "./routes/index.js";
 import { logger } from "./utils/index.js";
@@ -20,6 +21,19 @@ app.use(compression());
 // HTTP request logging
 const morganFormat = env.nodeEnv === "production" ? "combined" : "dev";
 app.use(morgan(morganFormat, { stream: logger.httpStream }));
+
+app.use(async (req, res, next) => {
+  await initializeDatabase();
+  next();
+});
+
+app.get("/", (req, res) => {
+  res.status(200).json({ message: "Blog API is running" });
+});
+
+app.get("/healthz", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
 
 // Rate limiting
 app.use("/api", apiLimiter);

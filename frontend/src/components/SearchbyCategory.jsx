@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import api from "../utils/api.js";
 import { FaThumbsUp, FaComment } from "react-icons/fa";
 
 const SearchByTag = () => {
@@ -15,7 +15,7 @@ const SearchByTag = () => {
 
     try {
       // Send tag as query string
-      const res = await axios.get(`http://localhost:5000/api/public/blogs?tag=${encodeURIComponent(tag)}`);
+      const res = await api.get(`/api/public/blogs?tag=${encodeURIComponent(tag)}`);
       setBlogs(res.data.data || []);
       setLoading(false);
     } catch (err) {

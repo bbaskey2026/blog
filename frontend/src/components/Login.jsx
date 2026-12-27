@@ -1,5 +1,5 @@
 import React, { useState, useContext, useEffect } from "react";
-import axios from "axios";
+import api, { apiUrl } from "../utils/api.js";
 import { useNavigate, useLocation } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { FcGoogle } from "react-icons/fc";
@@ -28,7 +28,7 @@ const Login = () => {
     setLoading(true);
     setError("");
     try {
-      const res = await axios.post("http://localhost:5000/api/auth/login", { 
+      const res = await api.post("/api/auth/login", {
         email, 
         password,
         
@@ -45,7 +45,7 @@ const Login = () => {
 
   const handleGoogleLogin = () => {
     // Redirect to backend Google OAuth route
-    window.location.href = "http://localhost:5000/api/auth/google";
+    window.location.href = apiUrl("/api/auth/google");
   };
 
   return (

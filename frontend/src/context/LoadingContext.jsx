@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import axios from "axios";
+import api from "../utils/api.js";
 
 const LoadingContext = createContext({
   isLoading: false,
@@ -20,7 +20,7 @@ export const LoadingProvider = ({ children }) => {
 
   useEffect(() => {
     // Track all global Axios requests
-    const reqInterceptor = axios.interceptors.request.use(
+    const reqInterceptor = api.interceptors.request.use(
       (config) => {
         startLoading();
         return config;
@@ -31,7 +31,7 @@ export const LoadingProvider = ({ children }) => {
       }
     );
 
-    const resInterceptor = axios.interceptors.response.use(
+    const resInterceptor = api.interceptors.response.use(
       (response) => {
         stopLoading();
         return response;
@@ -54,8 +54,8 @@ export const LoadingProvider = ({ children }) => {
     };
 
     return () => {
-      axios.interceptors.request.eject(reqInterceptor);
-      axios.interceptors.response.eject(resInterceptor);
+      api.interceptors.request.eject(reqInterceptor);
+      api.interceptors.response.eject(resInterceptor);
       window.fetch = originalFetch;
     };
   }, [startLoading, stopLoading]);

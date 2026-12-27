@@ -1,7 +1,7 @@
 // CreateBlogDebug.jsx - Add this component temporarily for debugging
 import React, { useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
-import axios from 'axios';
+import api from "../utils/api.js";
 
 const CreateBlogDebug = () => {
   const { user, token } = useContext(AuthContext);
@@ -9,7 +9,7 @@ const CreateBlogDebug = () => {
   const testConnection = async () => {
     try {
       console.log("Testing server connection...");
-      const response = await axios.get('http://localhost:5000/api/blogs/all', {
+      const response = await api.get('/api/blogs/all', {
         timeout: 5000
       });
       console.log("Server connection test successful:", response.data);
@@ -23,7 +23,7 @@ const CreateBlogDebug = () => {
   const testAuth = async () => {
     try {
       console.log("Testing authentication...");
-      const response = await axios.get('http://localhost:5000/api/auth/profile', {
+      const response = await api.get('/api/auth/profile', {
         headers: {
           'Authorization': `Bearer ${token}`
         },
@@ -59,8 +59,8 @@ const CreateBlogDebug = () => {
         status: "draft"
       };
 
-      const response = await axios.post(
-        'http://localhost:5000/api/blogs/create-new-blogs',
+      const response = await api.post(
+        '/api/blogs/create-new-blogs',
         testPayload,
         {
           headers: {

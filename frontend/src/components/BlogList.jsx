@@ -1,6 +1,7 @@
 // src/pages/HomePage.jsx
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import api from "../utils/api.js";
 import { Heart, MessageCircle, Eye, User, Star } from "lucide-react"; // Lucide icons
 import { BlogListSkeleton } from "./SkeletonLoader";
 import './BlogList.css';
@@ -23,10 +24,10 @@ const HomePage = () => {
   const fetchBlogs = async (pageNumber) => {
     setLoading(true);
     try {
-      const res = await fetch(
-        `http://localhost:5000/api/blogs/all?page=${pageNumber}&limit=6`
+      const res = await api.get(
+        `/api/blogs/all?page=${pageNumber}&limit=6`
       );
-      const data = await res.json();
+      const data = res.data;
 
       let newBlogs;
       if (pageNumber === 1) {

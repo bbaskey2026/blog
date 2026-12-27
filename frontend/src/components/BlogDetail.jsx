@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../utils/api.js";
 import { AuthContext } from "../context/AuthContext";
 import { FaThumbsUp, FaComment } from "react-icons/fa";
 import { BlogDetailSkeleton } from "./SkeletonLoader";
@@ -33,8 +33,8 @@ const BlogDetail = () => {
       try {
         let requestPromise = inFlightBlogRequests.get(slug);
         if (!requestPromise) {
-          requestPromise = axios
-            .get(`http://localhost:5000/api/blogs/${encodeURIComponent(slug)}`)
+          requestPromise = api
+            .get(`/api/blogs/${encodeURIComponent(slug)}`)
             .finally(() => {
               setTimeout(() => inFlightBlogRequests.delete(slug), 300);
             });
@@ -143,8 +143,8 @@ const BlogDetail = () => {
   const handleLike = async () => {
     if (!token) return alert("Please login to like the blog.");
     try {
-      const res = await axios.post(
-        `http://localhost:5000/api/blogs/${blog._id}/like`,
+      const res = await api.post(
+        `/api/blogs/${blog._id}/like`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -159,7 +159,7 @@ const BlogDetail = () => {
       if (Array.isArray(payload)) {
         // maybe returned full comments/likes arrays — not expected, but handle
         // just refresh full blog from server
-        const fresh = await axios.get(`http://localhost:5000/api/blogs/${encodeURIComponent(slug)}`);
+        const fresh = await api.get(`/api/blogs/${encodeURIComponent(slug)}`);
         setBlog(fresh?.data?.data ?? fresh?.data ?? fresh);
         return;
       }
@@ -201,8 +201,8 @@ const BlogDetail = () => {
     if (!commentText.trim()) return;
 
     try {
-      const res = await axios.post(
-        `http://localhost:5000/api/blogs/${blog._id}/comments`,
+      const res = await api.post(
+        `/api/blogs/${blog._id}/comments`,
         { content: commentText },
         { headers: { Authorization: `Bearer ${token}` } }
       );
