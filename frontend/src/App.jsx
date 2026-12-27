@@ -1,6 +1,8 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, AuthContext } from "./context/AuthContext";
+import { LoadingProvider } from "./context/LoadingContext";
+import GlobalLoader from "./components/GlobalLoader";
 import Login from "./components/Login";
 import Register from "./components/Register";
 import BlogList from "./components/BlogList";
@@ -19,8 +21,10 @@ const PrivateRoute = ({ children }) => {
 
 function App() {
   return (
-    <Router>
-      <AuthProvider>
+    <LoadingProvider>
+      <GlobalLoader />
+      <Router>
+        <AuthProvider>
         <Header />
 
         <Routes>
@@ -71,6 +75,7 @@ function App() {
         <Footer></Footer>
       </AuthProvider>
     </Router>
+    </LoadingProvider>
   );
 }
 

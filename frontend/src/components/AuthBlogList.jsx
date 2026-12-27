@@ -1,9 +1,10 @@
 import { useNavigate } from "react-router-dom";
-import { Edit, Trash } from "lucide-react";
+import { Edit, Eye, Trash } from "lucide-react";
 
 import { useContext, useState, useEffect } from "react";
 import { AuthContext } from "../context/AuthContext";
 import axios from "axios";
+import { AuthBlogListSkeleton } from "./SkeletonLoader";
 import "./AuthBlogList.css";
 
 const AuthBlogList = () => {
@@ -24,8 +25,9 @@ const AuthBlogList = () => {
           { headers: { Authorization: `Bearer ${token}` } }
         );
 
+        const currentUserId = user?.id || user?._id;
         const editableBlogs = response.data.filter(
-          (b) => b.author?._id === user.id
+          (b) => (b.author?._id || b.author) === currentUserId
         );
 
         setBlogs(editableBlogs);
@@ -46,13 +48,7 @@ const AuthBlogList = () => {
     navigate(`/edit-blogs`, { state: { blogId } });
   };
 
-  if (loading)
-    return (
-      <div className="spinner-container">
-        <div className="spinner"></div>
-        <p>Loading your blogs...</p>
-      </div>
-    );
+  if (loading) return <AuthBlogListSkeleton />;
 
   if (error) return <p className="error">{error}</p>;
   if (blogs.length === 0) return <p>No editable blogs found. Create one!</p>;
@@ -71,8 +67,13 @@ const handleDelete = async (id) => {
   };
 
 
+  const totalReads = blogs.reduce((sum, blog) => sum + (blog.views || 0), 0);
+
   return (
     <div className="blog-list-container">
+      <div className="blog-reads-summary" style={{ marginBottom: "1rem", fontWeight: 600 }}>
+        Total Reads Across Your Blogs: {totalReads}
+      </div>
       {blogs.map((blog) => (
         <div key={blog._id} className="blog-card">
           <div className="blog-card-content">
@@ -80,7 +81,10 @@ const handleDelete = async (id) => {
             <p className="blog-status">{blog.status.toUpperCase()}</p>
             <p className="blog-meta">
               By <strong>{blog.author?.name || "You"}</strong> |{" "}
-              {new Date(blog.createdAt).toLocaleDateString()}
+              {new Date(blog.createdAt).toLocaleDateString()} |{" "}
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                <Eye size={14} /> {blog.views || 0} {blog.views === 1 ? "read" : "reads"}
+              </span>
             </p>
             <div className="blog-actions">
               <button

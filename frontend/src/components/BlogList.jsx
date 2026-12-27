@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Heart,Pencil, MessageCircle, Eye, User, Globe ,Star} from "lucide-react"; // Lucide icons
+import { BlogListSkeleton } from "./SkeletonLoader";
 import './BlogList.css';
 
 const HomePage = () => {
@@ -14,7 +15,7 @@ const HomePage = () => {
   const calculateScore = (blog) => {
     const likes = blog.likesCount || 0;
     const comments = blog.commentsCount || 0;
-    const views = blog.viewsCount || 0;
+    const views = blog.viewsCount ?? blog.views ?? 0;
     return likes * 3 + comments * 2 + views * 1;
   };
 
@@ -115,6 +116,9 @@ const HomePage = () => {
 
       {/* Main Content */}
       <main className="main-content">
+        {loading && blogs.length === 0 ? (
+          <BlogListSkeleton />
+        ) : (
         <div className="content-wrapper">
           {/* Featured Stories */}
           {featuredBlogs.length > 0 && (
@@ -188,7 +192,7 @@ const HomePage = () => {
                           <MessageCircle size={20}  color="green"/> {blog.commentsCount || 0}
                         </span>
                         <span className="stat">
-                          <Eye size={20}  color="black"/> {blog.viewsCount || 0}
+                          <Eye size={20}  color="black"/> {blog.viewsCount ?? blog.views ?? 0}
                         </span>
                       </div>
                     </div>
@@ -264,7 +268,7 @@ const HomePage = () => {
                             {blog.commentsCount || 0}
                           </span>
                           <span className="stat">
-                            <Eye size={16} /> {blog.viewsCount || 0}
+                            <Eye size={16} /> {blog.viewsCount ?? blog.views ?? 0}
                           </span>
                         </div>
                         {blog.category && (
@@ -296,6 +300,7 @@ const HomePage = () => {
             </div>
           )}
         </div>
+        )}
       </main>
     </div>
   );

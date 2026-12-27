@@ -3,6 +3,10 @@ import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { AuthContext } from "../context/AuthContext";
 import { FaThumbsUp, FaComment } from "react-icons/fa";
+import { BlogDetailSkeleton } from "./SkeletonLoader";
+
+// Deduplicate concurrent fetches for the same slug (prevents React StrictMode double-counting views)
+const inFlightBlogRequests = new Map();
 
 /**
  * Robust BlogDetail component
@@ -27,7 +31,17 @@ const BlogDetail = () => {
       setLoading(true);
       setError("");
       try {
-        const res = await axios.get(`http://localhost:5000/api/blogs/${encodeURIComponent(slug)}`);
+        let requestPromise = inFlightBlogRequests.get(slug);
+        if (!requestPromise) {
+          requestPromise = axios
+            .get(`http://localhost:5000/api/blogs/${encodeURIComponent(slug)}`)
+            .finally(() => {
+              setTimeout(() => inFlightBlogRequests.delete(slug), 300);
+            });
+          inFlightBlogRequests.set(slug, requestPromise);
+        }
+
+        const res = await requestPromise;
         // normalize response: backend might return { data: blog } or blog directly
         const payload = res?.data?.data ?? res?.data ?? null;
         if (!payload) throw new Error("Invalid response shape from server");
@@ -49,7 +63,7 @@ const BlogDetail = () => {
     return () => { mounted = false; };
   }, [slug]);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <BlogDetailSkeleton />;
   if (error) return <p style={{ color: "red" }}>{error}</p>;
   if (!blog) return <p>No blog found.</p>;
 
@@ -158,12 +172,18 @@ const BlogDetail = () => {
 
       // If likes is numeric or array, update blog.likes to an array of that length
       let likesCount = 0;
-      if (typeof payload.likes === "number") likesCount = payload.likes;
+      if (typeof payload.likesCount === "number") likesCount = payload.likesCount;
+      else if (typeof payload.likes === "number") likesCount = payload.likes;
       else if (Array.isArray(payload.likes)) likesCount = payload.likes.length;
       else likesCount = blog.likes?.length ?? 0;
 
       // Update isLiked if provided
-      const isLiked = typeof payload.isLiked === "boolean" ? payload.isLiked : blog.isLiked;
+      const isLiked =
+        typeof payload.liked === "boolean"
+          ? payload.liked
+          : typeof payload.isLiked === "boolean"
+            ? payload.isLiked
+            : blog.isLiked;
 
       setBlog((prev) => ({
         ...prev,
@@ -188,17 +208,23 @@ const BlogDetail = () => {
       );
 
       const payload = res?.data?.data ?? res?.data ?? null;
-      // If server returned full blog or comments list:
       if (Array.isArray(payload)) {
         setBlog((prev) => ({ ...prev, comments: payload }));
       } else if (payload && payload.comments) {
         setBlog((prev) => ({ ...prev, comments: payload.comments }));
       } else if (payload && payload._id === blog._id) {
         setBlog(payload);
-      } else {
-        // fallback: refetch blog
-        const fresh = await axios.get(`http://localhost:5000/api/blogs/${encodeURIComponent(slug)}`);
-        setBlog(fresh?.data?.data ?? fresh?.data ?? fresh);
+      } else if (payload && payload._id && payload.content) {
+        const newComment = {
+          ...payload,
+          user: typeof payload.user === "object" && payload.user?.name
+            ? payload.user
+            : { _id: user?.id || user?._id, name: user?.name || "You" },
+        };
+        setBlog((prev) => ({
+          ...prev,
+          comments: [...(Array.isArray(prev.comments) ? prev.comments : []), newComment],
+        }));
       }
 
       setCommentText("");
@@ -228,9 +254,10 @@ const BlogDetail = () => {
   
   {/* Author + Date + Categories */}
   <span>
-     Written By <strong>{getAuthorName(blog.author)}</strong> |{" "}
+    Written By <strong>{getAuthorName(blog.author)}</strong> |{" "}
     {new Date(blog.createdAt).toLocaleDateString()} |{" "}
-    {Array.isArray(blog.categories) ? blog.categories.join(", ") : blog.categories}
+    {Array.isArray(blog.categories) ? blog.categories.join(", ") : blog.categories} |{" "}
+    <span>{blog.views ?? 0} {blog.views === 1 ? "read" : "reads"}</span>
   </span>
 </p>
 

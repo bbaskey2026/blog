@@ -40,7 +40,7 @@ const [fileBlocks, setFileBlocks] = useState([]);
 
 const [blockQuotes, setQuotes] = useState([""]); // Each string is a blockquote
 
-  const [status, setStatus] = useState("draft");
+  const [status, setStatus] = useState("published");
 
   // SEO
   const [seoMetaTitle, setSeoMetaTitle] = useState("");
