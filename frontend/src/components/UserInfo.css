@@ -14,12 +14,13 @@
 
 .edit-icon {
   cursor: pointer;
-  color: #1a8917;
+  color: #fff;
 }
 
 .profile-form label {
   font-weight: 600;
   margin-top: 0.5rem;
+  color: #fff;
 }
 
 .profile-form p {
@@ -31,7 +32,9 @@
   width: 100%;
   padding: 0.5rem;
   border-radius: 5px;
-  border: 1px solid #ccc;
+  border: 1px solid #404040;
+  background: #0a0a0a;
+  color: #fff;
 }
 
 .profile-actions {
@@ -51,17 +54,18 @@
 }
 
 .profile-actions button:first-child {
-  background-color: #1a8917;
-  color: #fff;
+  background-color: #fff;
+  color: #000;
 }
 
 .profile-actions button:last-child {
-  background-color: #f44336;
+  background-color: #171717;
+  border: 1px solid #404040;
   color: #fff;
 }
 
 .update-message {
   margin-top: 0.5rem;
-  color: green;
+  color: #e5e5e5;
   font-weight: 500;
 }

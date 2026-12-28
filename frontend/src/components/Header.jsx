@@ -24,7 +24,7 @@ const Header = () => {
     <header style={styles.header}>
       {/* Logo */}
       <div style={styles.logo} onClick={() => navigate("/")}>
-        <h1 style={{ margin: 0, color: "#1a8917" }}>MyBlog</h1>
+        <h1 style={{ margin: 0, color: "#fff" }}>MyBlog</h1>
       </div>
 
       {/* Search Bar (desktop only) */}
@@ -106,7 +106,7 @@ const Header = () => {
                 <User size={16} /> <span>{user.name}</span>
               </div>
               <button
-                style={{ ...styles.mobileAuthButton, backgroundColor: "#f44336" }}
+                style={styles.mobileAuthButton}
                 onClick={() => {
                   logout();
                   toggleMenu();
@@ -137,10 +137,11 @@ const styles = {
     alignItems: "center",
     justifyContent: "space-between",
     padding: "10px 20px",
-    boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
+    boxShadow: "0 1px 0 rgba(255,255,255,0.12)",
     position: "sticky",
     top: 0,
-    backgroundColor: "#fff",
+    backgroundColor: "#000",
+    color: "#fff",
     zIndex: 1000,
     gap: "20px",
   },
@@ -152,16 +153,16 @@ const styles = {
   },
   navLink: {
     textDecoration: "none",
-    color: "#333",
+    color: "#e5e5e5",
     fontWeight: 500,
   },
   searchForm: {
     display: "flex",
     alignItems: "center",
-    border: "1px solid #ccc",
+    border: "1px solid #404040",
     borderRadius: "5px",
     overflow: "hidden",
-    backgroundColor: "#fff",
+    backgroundColor: "#0a0a0a",
   },
   searchInput: {
     border: "none",
@@ -169,6 +170,8 @@ const styles = {
     outline: "none",
     fontSize: "14px",
     flex: 1,
+    backgroundColor: "#0a0a0a",
+    color: "#fff",
   },
   searchButton: {
     background: "none",
@@ -177,7 +180,7 @@ const styles = {
     cursor: "pointer",
     display: "flex",
     alignItems: "center",
-    color: "#1a8917",
+    color: "#fff",
   },
   authButtons: {
     display: "flex",
@@ -186,8 +189,8 @@ const styles = {
   },
   loginButton: {
     padding: "6px 12px",
-    backgroundColor: "#1a8917",
-    color: "#fff",
+    backgroundColor: "#fff",
+    color: "#000",
     border: "none",
     borderRadius: "5px",
     display: "flex",
@@ -197,9 +200,9 @@ const styles = {
   },
   registerButton: {
     padding: "6px 12px",
-    backgroundColor: "#fff",
-    color: "#1a8917",
-    border: "1px solid #1a8917",
+    backgroundColor: "#000",
+    color: "#fff",
+    border: "1px solid #404040",
     borderRadius: "5px",
     display: "flex",
     alignItems: "center",
@@ -208,8 +211,8 @@ const styles = {
   },
   logoutButton: {
     padding: "6px 12px",
-    backgroundColor: "#f44336",
-    color: "#fff",
+    backgroundColor: "#fff",
+    color: "#000",
     border: "none",
     borderRadius: "5px",
     display: "flex",
@@ -222,17 +225,18 @@ const styles = {
     alignItems: "center",
     gap: "5px",
     fontWeight: 500,
-    color: "#333",
+    color: "#fff",
   },
   mobileMenuIcon: {
     display: "block", // 👈 hide with CSS for desktop
     cursor: "pointer",
+    color: "#fff",
   },
   mobileNav: {
     position: "absolute",
     top: "60px",
     right: 0,
-    backgroundColor: "#fff",
+    backgroundColor: "#0a0a0a",
     width: "220px",
     boxShadow: "-2px 0 6px rgba(0,0,0,0.1)",
     display: "flex",
@@ -242,8 +246,8 @@ const styles = {
   mobileNavLink: {
     padding: "10px 0",
     textDecoration: "none",
-    color: "#333",
-    borderBottom: "1px solid #e2e2e2",
+    color: "#fff",
+    borderBottom: "1px solid #262626",
   },
   mobileAuthButton: {
     padding: "8px 12px",
@@ -251,8 +255,8 @@ const styles = {
     border: "none",
     borderRadius: "5px",
     cursor: "pointer",
-    backgroundColor: "#1a8917",
-    color: "#fff",
+    backgroundColor: "#fff",
+    color: "#000",
     display: "flex",
     alignItems: "center",
     gap: "5px",

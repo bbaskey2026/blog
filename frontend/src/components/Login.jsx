@@ -49,50 +49,59 @@ const Login = () => {
   };
 
   return (
-    <div className="login-container">
-      <div className="login-card">
-        <h2>Login</h2>
-        <p className="login-message">Welcome back! Please log in to your account.</p>
+    <div className="auth-container">
+      <section className="auth-card" aria-labelledby="login-title">
+        <div className="auth-heading">
+          <h2 className="auth-title" id="login-title">Login</h2>
+        </div>
 
-        {error && <div className="error-message">{error}</div>}
+        {error && <div className="auth-error" role="alert">{error}</div>}
 
-        <form onSubmit={handleSubmit} className="login-form">
-          <input 
-            type="email" 
-            placeholder="Email" 
-            value={email} 
-            onChange={e => setEmail(e.target.value)} 
-            required 
-            disabled={loading}
-          />
-          <input 
-            type="password" 
-            placeholder="Password" 
-            value={password} 
-            onChange={e => setPassword(e.target.value)} 
-            required 
-            disabled={loading}
-          />
-          <button type="submit" className="login-button" disabled={loading}>
+        <form onSubmit={handleSubmit} className="auth-form">
+          <label className="auth-field">
+            Email address
+            <input
+              className="auth-input"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              required
+              disabled={loading}
+            />
+          </label>
+          <label className="auth-field">
+            Password
+            <input
+              className="auth-input"
+              type="password"
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              required
+              disabled={loading}
+            />
+          </label>
+          <button type="submit" className="auth-submit" disabled={loading}>
             {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
 
-        <div className="divider"><span>or</span></div>
+        <div className="auth-divider"><span>or continue with</span></div>
 
-        <button className="google-login" onClick={handleGoogleLogin}>
+        <button className="auth-google" type="button" onClick={handleGoogleLogin}>
           <FcGoogle size={20} /> Continue with Google
         </button>
 
-        <div className="login-footer">
-          <p>
-            Don't have an account? 
-            <button className="link-button" onClick={() => navigate('/select-interested-topics')}>
-              Sign up
-            </button>
-          </p>
-        </div>
-      </div>
+        <p className="auth-footer">
+          Don't have an account?
+          <button className="auth-link" type="button" onClick={() => navigate('/select-interested-topics')}>
+            Sign up
+          </button>
+        </p>
+      </section>
     </div>
   );
 };

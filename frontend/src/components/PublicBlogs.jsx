@@ -46,9 +46,9 @@ const PublicBlogs = () => {
             key={cat}
             style={{
               padding: "8px 16px",
-              backgroundColor: category === cat ? "#1a8917" : "#f0f0f0",
-              color: category === cat ? "#fff" : "#000",
-              border: "none",
+              backgroundColor: category === cat ? "#fff" : "#171717",
+              color: category === cat ? "#000" : "#fff",
+              border: "1px solid #404040",
               borderRadius: "5px",
               cursor: "pointer",
             }}
@@ -61,7 +61,7 @@ const PublicBlogs = () => {
 
       {/* Loading / Error */}
       {loading && <p>Loading blogs...</p>}
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {error && <p style={{ color: "#fff" }}>{error}</p>}
 
       {/* Blog List */}
       <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -70,10 +70,11 @@ const PublicBlogs = () => {
             <div
               key={blog._id}
               style={{
-                border: "1px solid #e2e2e2",
+                border: "1px solid #262626",
                 borderRadius: "10px",
                 padding: "20px",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+                backgroundColor: "#0a0a0a",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.5)",
               }}
             >
               {blog.featuredImage && (
@@ -89,12 +90,12 @@ const PublicBlogs = () => {
                 />
               )}
               <h3 style={{ margin: "0 0 10px 0" }}>{blog.title}</h3>
-              <p style={{ fontSize: "14px", color: "#555", marginBottom: "10px" }}>
+              <p style={{ fontSize: "14px", color: "#a3a3a3", marginBottom: "10px" }}>
                 By <strong>{blog.author?.name || "Unknown"}</strong> |{" "}
                 {new Date(blog.createdAt).toLocaleDateString()} | Categories:{" "}
                 {blog.categories?.join(", ")}
               </p>
-              <p style={{ fontSize: "16px", lineHeight: "1.6", color: "#333" }}>
+              <p style={{ fontSize: "16px", lineHeight: "1.6", color: "#e5e5e5" }}>
                 {blog.content?.paragraphs?.[0] || "No content available"}...
               </p>
 
@@ -104,7 +105,8 @@ const PublicBlogs = () => {
                   <span
                     key={tag}
                     style={{
-                      backgroundColor: "#f0f0f0",
+                      backgroundColor: "#262626",
+                      color: "#fff",
                       padding: "5px 10px",
                       borderRadius: "20px",
                       fontSize: "12px",
@@ -121,8 +123,8 @@ const PublicBlogs = () => {
                 style={{
                   marginTop: "15px",
                   padding: "10px 20px",
-                  backgroundColor: "#1a8917",
-                  color: "#fff",
+                  backgroundColor: "#fff",
+                  color: "#000",
                   border: "none",
                   borderRadius: "5px",
                   cursor: "pointer",

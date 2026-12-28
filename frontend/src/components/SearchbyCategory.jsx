@@ -36,7 +36,7 @@ const SearchByTag = () => {
           placeholder="Enter tag..."
           value={tag}
           onChange={(e) => setTag(e.target.value)}
-          style={{ flex: 1, padding: "10px", borderRadius: "5px", border: "1px solid #ccc" }}
+          style={{ flex: 1, padding: "10px", borderRadius: "5px", border: "1px solid #404040", backgroundColor: "#0a0a0a", color: "#fff" }}
         />
         <button
           onClick={handleSearch}
@@ -44,8 +44,8 @@ const SearchByTag = () => {
             padding: "10px 20px",
             borderRadius: "5px",
             border: "none",
-            backgroundColor: "#1a8917",
-            color: "#fff",
+            backgroundColor: "#fff",
+            color: "#000",
             cursor: "pointer",
           }}
         >
@@ -54,7 +54,7 @@ const SearchByTag = () => {
       </div>
 
       {loading && <p>Loading blogs...</p>}
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {error && <p style={{ color: "#fff" }}>{error}</p>}
       {!loading && !blogs.length && tag && <p>No blogs found for tag "{tag}"</p>}
 
       {/* Blogs List */}
@@ -64,10 +64,11 @@ const SearchByTag = () => {
           style={{
             display: "flex",
             flexDirection: "column",
-            border: "1px solid #e2e2e2",
+            border: "1px solid #262626",
             borderRadius: "10px",
             marginBottom: "30px",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+            backgroundColor: "#0a0a0a",
+            boxShadow: "0 2px 8px rgba(0,0,0,0.5)",
             overflow: "hidden",
           }}
         >
@@ -80,7 +81,7 @@ const SearchByTag = () => {
           )}
           <div style={{ padding: "20px" }}>
             <h3>{blog.title}</h3>
-            <p style={{ fontSize: "14px", color: "#555", marginBottom: "10px" }}>
+            <p style={{ fontSize: "14px", color: "#a3a3a3", marginBottom: "10px" }}>
               By <strong>{blog.author.name}</strong> | {new Date(blog.createdAt).toLocaleDateString()} |{" "}
               {blog.categories.join(", ")}
             </p>
@@ -99,8 +100,8 @@ const SearchByTag = () => {
               style={{
                 marginTop: "15px",
                 padding: "10px 20px",
-                backgroundColor: "#1a8917",
-                color: "#fff",
+                backgroundColor: "#fff",
+                color: "#000",
                 border: "none",
                 borderRadius: "5px",
                 cursor: "pointer",

@@ -43,8 +43,9 @@ const AuthDebug = () => {
       position: 'fixed',
       top: '10px',
       right: '10px',
-      background: 'white',
-      border: '2px solid #ccc',
+      background: '#0a0a0a',
+      color: '#fff',
+      border: '2px solid #404040',
       padding: '15px',
       borderRadius: '8px',
       fontSize: '12px',
@@ -52,11 +53,11 @@ const AuthDebug = () => {
       zIndex: 1000,
       boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
     }}>
-      <h4 style={{ margin: '0 0 10px 0', color: '#333' }}>Auth Debug Info</h4>
+      <h4 style={{ margin: '0 0 10px 0', color: '#fff' }}>Auth Debug Info</h4>
       
       <div style={{ marginBottom: '10px' }}>
         <strong>Context State:</strong>
-        <pre style={{ background: '#f5f5f5', padding: '8px', borderRadius: '4px', fontSize: '11px' }}>
+        <pre style={{ background: '#171717', color: '#fff', padding: '8px', borderRadius: '4px', fontSize: '11px' }}>
           {JSON.stringify(debugInfo, null, 2)}
         </pre>
       </div>
@@ -65,8 +66,8 @@ const AuthDebug = () => {
         <button 
           onClick={clearStorage}
           style={{
-            background: '#ff4444',
-            color: 'white',
+            background: '#fff',
+            color: '#000',
             border: 'none',
             padding: '5px 10px',
             borderRadius: '4px',
@@ -80,8 +81,8 @@ const AuthDebug = () => {
         <button 
           onClick={inspectToken}
           style={{
-            background: '#4444ff',
-            color: 'white',
+            background: '#fff',
+            color: '#000',
             border: 'none',
             padding: '5px 10px',
             borderRadius: '4px',
@@ -95,8 +96,8 @@ const AuthDebug = () => {
         <button 
           onClick={() => console.log('Full localStorage:', localStorage)}
           style={{
-            background: '#44ff44',
-            color: 'white',
+            background: '#fff',
+            color: '#000',
             border: 'none',
             padding: '5px 10px',
             borderRadius: '4px',

@@ -106,7 +106,7 @@ const HomePage = () => {
           {featuredBlogs.length > 0 && (
             <section className="featured-section">
               <h2 className="section-title">Featured Stories
-                 <Star size={30} color="green" />
+                 <Star size={30} color="white" />
               </h2>
               <div className="featured-grid">
                 {featuredBlogs.map((blog) => (
@@ -168,13 +168,13 @@ const HomePage = () => {
                       {/* Engagement Stats */}
                       <div className="engagement-stats">
                         <span className="stat">
-                          <Heart size={20} color="red" /> {blog.likesCount || 0}
+                          <Heart size={20} color="white" /> {blog.likesCount || 0}
                         </span>
                         <span className="stat">
-                          <MessageCircle size={20}  color="green"/> {blog.commentsCount || 0}
+                          <MessageCircle size={20}  color="white"/> {blog.commentsCount || 0}
                         </span>
                         <span className="stat">
-                          <Eye size={20}  color="black"/> {blog.viewsCount ?? blog.views ?? 0}
+                          <Eye size={20}  color="white"/> {blog.viewsCount ?? blog.views ?? 0}
                         </span>
                       </div>
                     </div>

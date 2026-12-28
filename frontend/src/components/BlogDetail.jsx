@@ -64,7 +64,7 @@ const BlogDetail = () => {
   }, [slug]);
 
   if (loading) return <BlogDetailSkeleton />;
-  if (error) return <p style={{ color: "red" }}>{error}</p>;
+  if (error) return <p style={{ color: "#fff" }}>{error}</p>;
   if (!blog) return <p>No blog found.</p>;
 
   // Helper: create a consistent array of content blocks in the original order if possible.
@@ -244,7 +244,7 @@ const BlogDetail = () => {
       </button>
 
       <h1>{blog.title}</h1>
-<p style={{ fontSize: 20, color: "#000000ff", display: "flex", alignItems: "center", gap: "10px" }}>
+<p style={{ fontSize: 20, color: "#fff", display: "flex", alignItems: "center", gap: "10px" }}>
   {/* Profile Image */}
   <img 
     src={blog.author?.image || "/src/assets/avatar.jpg"} 
@@ -292,14 +292,14 @@ const BlogDetail = () => {
         }
         if (block.type === "code") {
           return (
-            <pre key={idx} style={{ background: "#000000ff", padding: 12, color:"white", overflowX: "auto" }}>
+            <pre key={idx} style={{ background: "#171717", padding: 12, color:"white", overflowX: "auto" }}>
               <code>{block.value}</code>
             </pre>
           );
         }
         if (block.type === "quote") {
           return (
-            <blockquote key={idx} style={{ fontStyle: "italic", borderLeft: "3px solid #ccc", margin: "20px 0", paddingLeft: 12,backgroundColor:"#ebececff",color:"#000000ff" }}>
+            <blockquote key={idx} style={{ fontStyle: "italic", borderLeft: "3px solid #737373", margin: "20px 0", paddingLeft: 12,backgroundColor:"#171717",color:"#fff" }}>
               {block.value}
             </blockquote>
           );
@@ -310,7 +310,7 @@ const BlogDetail = () => {
       <div style={{ margin: "10px 0" }}>
         {Array.isArray(blog.tags) &&
           blog.tags.map((t) => (
-            <span key={t} style={{ backgroundColor: "#f0f0f0", padding: "5px 10px", borderRadius: 20, fontSize: 12, marginRight: 5 }}>
+            <span key={t} style={{ backgroundColor: "#262626", color: "#fff", padding: "5px 10px", borderRadius: 20, fontSize: 12, marginRight: 5 }}>
               #{t}
             </span>
           ))}
@@ -326,9 +326,9 @@ const BlogDetail = () => {
             gap: 8,
             padding: "6px 12px",
             borderRadius: 6,
-            border: "1px solid #1a8917",
-            backgroundColor: blog.isLiked ? "#1a8917" : "#fff",
-            color: blog.isLiked ? "#fff" : "#1a8917",
+            border: "1px solid #fff",
+            backgroundColor: blog.isLiked ? "#fff" : "#000",
+            color: blog.isLiked ? "#000" : "#fff",
             cursor: "pointer",
           }}
         >
@@ -349,28 +349,28 @@ const BlogDetail = () => {
             value={commentText}
             onChange={(e) => setCommentText(e.target.value)}
             placeholder="Add a comment..."
-            style={{ flex: 1, padding: 10, borderRadius: 6, border: "1px solid #ccc" }}
+            style={{ flex: 1, padding: 10, borderRadius: 6, border: "1px solid #404040", background: "#0a0a0a", color: "#fff" }}
           />
-          <button onClick={handleAddComment} style={{ padding: "8px 14px", borderRadius: 6, background: "#1a8917", color: "#fff", border: "none", cursor: "pointer" }}>
+          <button onClick={handleAddComment} style={{ padding: "8px 14px", borderRadius: 6, background: "#fff", color: "#000", border: "none", cursor: "pointer" }}>
             Comment
           </button>
         </div>
       ) : (
-        <p style={{ color: "#666", marginTop: 12 }}>Log in to like or comment.</p>
+        <p style={{ color: "#a3a3a3", marginTop: 12 }}>Log in to like or comment.</p>
       )}
 
       {/* Comments list */}
       <div style={{ marginTop: 20 }}>
         {Array.isArray(blog.comments) && blog.comments.length > 0 ? (
           blog.comments.map((c, i) => (
-            <div key={c._id ?? `c-${i}`} style={{ padding: 10, borderBottom: "1px solid #eee" }}>
+            <div key={c._id ?? `c-${i}`} style={{ padding: 10, borderBottom: "1px solid #262626" }}>
               <strong>{c.user?.username ?? c.user?.name ?? "Anonymous"}</strong>
               <div style={{ marginTop: 6 }}>{c.content}</div>
-              <small style={{ color: "#888" }}>{new Date(c.createdAt).toLocaleString()}</small>
+              <small style={{ color: "#a3a3a3" }}>{new Date(c.createdAt).toLocaleString()}</small>
             </div>
           ))
         ) : (
-          <p style={{ color: "#666" }}>No comments yet.</p>
+          <p style={{ color: "#a3a3a3" }}>No comments yet.</p>
         )}
       </div>
     </div>

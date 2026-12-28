@@ -87,7 +87,7 @@ const styles = {
   skipBtn: {
     backgroundColor: "transparent",
     border: "none",
-    color: "#555",
+    color: "#fff",
     fontSize: "14px",
     cursor: "pointer",
     textDecoration: "underline",
@@ -100,7 +100,7 @@ const styles = {
   categoryTitle: {
     fontSize: "18px",
     marginBottom: "10px",
-    color: "#333",
+    color: "#fff",
   },
   topicsWrapper: {
     display: "flex",
@@ -110,27 +110,29 @@ const styles = {
   topicChip: {
     padding: "8px 15px",
     borderRadius: "20px",
-    border: "1px solid #ccc",
-    backgroundColor: "#f9f9f9",
+    border: "1px solid #404040",
+    backgroundColor: "#111",
+    color: "#fff",
     cursor: "pointer",
     transition: "all 0.2s ease",
   },
   selectedChip: {
-    border: "2px solid #1a8917",
-    backgroundColor: "#d3f7d3",
+    border: "2px solid #fff",
+    backgroundColor: "#fff",
+    color: "#000",
   },
   submitBtn: {
     marginTop: "20px",
     padding: "12px 25px",
-    backgroundColor: "#1a8917",
-    color: "#fff",
+    backgroundColor: "#fff",
+    color: "#000",
     border: "none",
     borderRadius: "5px",
     cursor: "pointer",
     fontSize: "16px",
   },
   error: {
-    color: "#f44336",
+    color: "#fff",
     marginBottom: "15px",
   },
 };

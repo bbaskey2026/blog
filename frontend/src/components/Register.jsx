@@ -2,7 +2,7 @@ import React, { useState, useContext } from "react";
 import api from "../utils/api.js";
 import { AuthContext } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-//import './Register.css'; // optional for external CSS
+import "./Login.css";
 
 const Register = () => {
   const { login } = useContext(AuthContext);
@@ -11,7 +11,7 @@ const Register = () => {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
- const interestedTopics = JSON.parse(localStorage.getItem("interestedTopics")) || [];
+  const interestedTopics = JSON.parse(localStorage.getItem("interestedTopics")) || [];
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -32,119 +32,68 @@ const Register = () => {
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h2 style={styles.title}>Create Your Account</h2>
-        {error && <p style={styles.error}>{error}</p>}
+    <div className="auth-container">
+      <section className="auth-card" aria-labelledby="register-title">
+        <div className="auth-heading">
+          <h2 className="auth-title" id="register-title">Create your account</h2>
+        </div>
+        {error && <div className="auth-error" role="alert">{error}</div>}
 
-        <form onSubmit={handleSubmit} style={styles.form}>
-          <input
-            type="text"
-            placeholder="Name"
-            value={name}
-            onChange={e => setName(e.target.value)}
-            required
-            style={styles.input}
-            disabled={loading}
-          />
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-            required
-            style={styles.input}
-            disabled={loading}
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={e => setPassword(e.target.value)}
-            required
-            style={styles.input}
-            disabled={loading}
-          />
+        <form onSubmit={handleSubmit} className="auth-form">
+          <label className="auth-field">
+            Name
+            <input
+              className="auth-input"
+              type="text"
+              autoComplete="name"
+              placeholder="Your name"
+              value={name}
+              onChange={e => setName(e.target.value)}
+              required
+              disabled={loading}
+            />
+          </label>
+          <label className="auth-field">
+            Email address
+            <input
+              className="auth-input"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              required
+              disabled={loading}
+            />
+          </label>
+          <label className="auth-field">
+            Password
+            <input
+              className="auth-input"
+              type="password"
+              autoComplete="new-password"
+              placeholder="Create a password"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              required
+              disabled={loading}
+            />
+          </label>
 
-          <button type="submit" style={styles.button} disabled={loading}>
+          <button type="submit" className="auth-submit" disabled={loading}>
             {loading ? "Registering..." : "Register"}
           </button>
         </form>
 
-        <p style={styles.footerText}>
-          Already have an account?{" "}
-          <span style={styles.link} onClick={() => navigate("/login")}>
+        <p className="auth-footer">
+          Already have an account?
+          <button className="auth-link" type="button" onClick={() => navigate("/login")}>
             Login
-          </span>
+          </button>
         </p>
-      </div>
+      </section>
     </div>
   );
-};
-
-const styles = {
-  container: {
-    minHeight: "100vh",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#f9f9f9",
-    fontFamily: "'Arial', sans-serif",
-    padding: "20px",
-  },
-  card: {
-    width: "100%",
-    height:"450px",
-    maxWidth: "600px",
-    backgroundColor: "#fff",
-    padding: "40px",
-    borderRadius: "1px",
-    boxShadow: "0 4px 20px rgba(0,0,0,0.1)",
-    textAlign: "center",
-  },
-  title: {
-    marginBottom: "20px",
-    fontSize: "24px",
-    color: "#0e00d3ff",
-  },
-  error: {
-    color: "#f44336",
-    marginBottom: "15px",
-    fontSize: "14px",
-  },
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "15px",
-  },
-  input: {
-    padding: "12px 15px",
-    fontSize: "14px",
-    borderRadius: "5px",
-    border: "1px solid #ccc",
-    outline: "none",
-    transition: "all 0.2s",
-  },
-  button: {
-    padding: "12px",
-    backgroundColor: "#000000ff",
-    color: "#fff",
-    fontSize: "16px",
-    border: "none",
-    borderRadius: "5px",
-    cursor: "pointer",
-    transition: "background 0.2s",
-  },
-  footerText: {
-    marginTop: "15px",
-    fontSize: "14px",
-    color: "#000000ff",
-  },
-  link: {
-    color: "#0220e3ffff",
-    cursor: "pointer",
-    textDecoration: "underline",
-  },
 };
 
 export default Register;

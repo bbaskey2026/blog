@@ -1,5 +1,5 @@
 .skeleton-shimmer {
-  background: linear-gradient(90deg, #eceef1 25%, #f6f7f9 50%, #eceef1 75%);
+  background: linear-gradient(90deg, #171717 25%, #262626 50%, #171717 75%);
   background-size: 200% 100%;
   animation: skeletonWave 1.3s ease-in-out infinite;
 }
@@ -16,7 +16,7 @@
   gap: 24px;
   margin-bottom: 36px;
   padding: 16px;
-  border: 1px solid #eef0f3;
+  border: 1px solid #262626;
   border-radius: 14px;
 }
 
@@ -45,7 +45,7 @@
   flex-direction: column;
   gap: 14px;
   padding: 14px;
-  border: 1px solid #eef0f3;
+  border: 1px solid #262626;
   border-radius: 12px;
 }
 
@@ -66,7 +66,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 18px;
-  border: 1px solid #eef0f3;
+  border: 1px solid #262626;
   border-radius: 10px;
 }
 

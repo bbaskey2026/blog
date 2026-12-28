@@ -5,21 +5,21 @@ import { createTheme } from "@mui/material/styles";
  */
 export const appMuiTheme = createTheme({
   palette: {
-    mode: "light",
+    mode: "dark",
     primary: {
-      main: "#1a8917",
-      contrastText: "#ffffff",
+      main: "#ffffff",
+      contrastText: "#000000",
     },
     secondary: {
-      main: "#0f172a",
+      main: "#a3a3a3",
     },
     background: {
-      default: "#ffffff",
-      paper: "#ffffff",
+      default: "#000000",
+      paper: "#0a0a0a",
     },
     text: {
-      primary: "#0f172a",
-      secondary: "#64748b",
+      primary: "#ffffff",
+      secondary: "#a3a3a3",
     },
   },
   shape: {

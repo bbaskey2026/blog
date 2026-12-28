@@ -20,7 +20,7 @@
   color: var(--ui-primary-foreground);
 }
 .ui-btn--default:hover:not(:disabled) {
-  background: #157313;
+  background: #e5e5e5;
 }
 .ui-btn--outline {
   background: transparent;

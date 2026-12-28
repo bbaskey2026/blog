@@ -8,7 +8,17 @@ import AuthDebug from "./AuthDebug";
 import "./Dashboard.css";
 
 // ✅ Lucide React icons
-import { User, PenSquare, LogOut, FileText } from "lucide-react";
+import {
+  BarChart3,
+  Bookmark,
+  Compass,
+  FileText,
+  Home,
+  LogOut,
+  Plus,
+  UserRound,
+  UsersRound,
+} from "lucide-react";
 
 const Dashboard = () => {
   const { user, logout, token, loading: authLoading } = useContext(AuthContext);
@@ -75,49 +85,64 @@ const Dashboard = () => {
       {process.env.NODE_ENV === "development" && <AuthDebug />}
 
       {/* Sidebar */}
-      <div className="dashboard-sidebar">
-        <div className="sidebar-header">
-          <h2 className="sidebar-title">Dashboard</h2>
-          <div className="user-welcome">
-            <div className="user-avatar">
-              {user?.name?.charAt(0)?.toUpperCase() || "U"}
-            </div>
-            <div className="welcome-info">
-              <p className="welcome-text">Welcome back!</p>
-              <p className="user-name">{user?.name || "Guest"}</p>
-              <p className="user-bio">{user?.bio}</p> 
-            </div>
-          </div>
-        </div>
-
-        <nav className="sidebar-nav">
-          <button className="create-blog-btn" onClick={handleCreateBlog}>
-            <PenSquare className="btn-icon" size={18} /> Create Blog
+      <aside className="dashboard-sidebar" aria-label="Dashboard sidebar">
+        <nav className="sidebar-nav" aria-label="Dashboard navigation">
+          <button className="nav-btn" onClick={() => navigate("/")}>
+            <Home className="btn-icon" size={22} /> Home
           </button>
-
-          <div className="nav-divider"></div>
-
-          <button
-            className={`nav-btn ${activeSection === "userInfo" ? "active" : ""}`}
-            onClick={() => setActiveSection("userInfo")}
-          >
-            <User className="btn-icon" size={18} /> User Info
+          <button className="nav-btn" onClick={() => navigate("/blogs")}>
+            <Compass className="btn-icon" size={22} /> Explore
           </button>
-
           <button
             className={`nav-btn ${activeSection === "blogs" ? "active" : ""}`}
             onClick={goToMyBlogs}
           >
-            <FileText className="btn-icon" size={18} /> My Blogs
+            <Bookmark className="btn-icon" size={22} /> Library
           </button>
-
-          <div className="nav-divider"></div>
-
-          <button className="logout-btn" onClick={handleLogout}>
-            <LogOut className="btn-icon" size={18} /> Logout
+          <button
+            className={`nav-btn ${activeSection === "userInfo" ? "active" : ""}`}
+            onClick={() => setActiveSection("userInfo")}
+          >
+            <UserRound className="btn-icon" size={22} /> Profile
+          </button>
+          <button
+            className={`nav-btn ${activeSection === "editor" ? "active" : ""}`}
+            onClick={handleCreateBlog}
+          >
+            <FileText className="btn-icon" size={22} /> Stories
+          </button>
+          <button
+            className={`nav-btn ${activeSection === "stats" ? "active" : ""}`}
+            onClick={() => setActiveSection("stats")}
+          >
+            <BarChart3 className="btn-icon" size={22} /> Stats
           </button>
         </nav>
-      </div>
+
+        <section className="sidebar-following" aria-label="Following">
+          <h2 className="following-title">
+            <UsersRound size={22} /> Following
+          </h2>
+          <div className="following-suggestion">
+            <Plus size={22} aria-hidden="true" />
+            <div>
+              <p>Find writers and publications to follow.</p>
+              <button
+                className="suggestions-link"
+                onClick={() => navigate("/blogs")}
+              >
+                See suggestions
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div className="sidebar-bottom">
+          <button className="nav-btn logout-btn" onClick={handleLogout}>
+            <LogOut className="btn-icon" size={22} /> Logout
+          </button>
+        </div>
+      </aside>
 
       {/* Main Content */}
       <div className="dashboard-main">
@@ -126,21 +151,30 @@ const Dashboard = () => {
             {activeSection === "userInfo"
               ? "Profile Information"
               : activeSection === "blogs"
-              ? "My Blog Posts"
-              : "Edit Blog"}
+              ? "My Stories"
+              : activeSection === "stats"
+              ? "Stats"
+              : selectedBlogId
+              ? "Edit Story"
+              : "Write a Story"}
           </h1>
           <p className="section-description">
             {activeSection === "userInfo"
               ? "Manage your account information and preferences"
               : activeSection === "blogs"
-              ? "View and manage all your published blog posts"
-              : "Edit your blog content and settings"}
+              ? "View and manage your stories"
+              : activeSection === "stats"
+              ? "View reads across your stories"
+              : "Write and publish a new story"}
           </p>
         </div>
 
         <div className="main-content">
           {activeSection === "userInfo" && <UserInfo />}
           {activeSection === "blogs" && (
+            <AuthBlogList onEditBlog={handleEditBlog} />
+          )}
+          {activeSection === "stats" && (
             <AuthBlogList onEditBlog={handleEditBlog} />
           )}
           {activeSection === "editor" && <CreateBlog blogId={selectedBlogId} />}

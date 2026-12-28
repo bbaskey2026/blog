@@ -3,7 +3,7 @@ import { Box, Grid, Skeleton, Stack } from "@mui/material";
 
 export const BlogListSkeleton = () => (
   <Box sx={{ maxWidth: 1120, mx: "auto", my: 3, px: 2.5 }} aria-busy="true" aria-label="Loading blogs">
-    <Grid container spacing={3} sx={{ mb: 4, p: 2, border: "1px solid #eef0f3", borderRadius: 3 }}>
+    <Grid container spacing={3} sx={{ mb: 4, p: 2, border: "1px solid #262626", borderRadius: 3 }}>
       <Grid size={{ xs: 12, md: 6 }}>
         <Skeleton variant="rounded" height={240} />
       </Grid>
@@ -23,7 +23,7 @@ export const BlogListSkeleton = () => (
     <Grid container spacing={3}>
       {Array.from({ length: 6 }).map((_, idx) => (
         <Grid key={idx} size={{ xs: 12, sm: 6, md: 4 }}>
-          <Stack spacing={1.5} sx={{ p: 1.75, border: "1px solid #eef0f3", borderRadius: 3 }}>
+          <Stack spacing={1.5} sx={{ p: 1.75, border: "1px solid #262626", borderRadius: 3 }}>
             <Skeleton variant="rounded" height={170} />
             <Stack direction="row" spacing={1} alignItems="center">
               <Skeleton variant="circular" width={28} height={28} />
@@ -58,7 +58,7 @@ export const AuthBlogListSkeleton = () => (
   <Stack spacing={2} aria-busy="true" aria-label="Loading your blogs">
     <Skeleton variant="text" width={220} height={28} />
     {Array.from({ length: 3 }).map((_, idx) => (
-      <Stack key={idx} spacing={1} sx={{ p: 2.25, border: "1px solid #eef0f3", borderRadius: 2.5 }}>
+      <Stack key={idx} spacing={1} sx={{ p: 2.25, border: "1px solid #262626", borderRadius: 2.5 }}>
         <Skeleton variant="text" width="65%" height={30} />
         <Skeleton variant="text" width={80} />
         <Skeleton variant="text" width={240} />

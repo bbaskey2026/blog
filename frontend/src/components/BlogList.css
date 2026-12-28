@@ -9,8 +9,8 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   line-height: 1.6;
-  color: #242424;
-  background-color: #ffffff;
+  color: #ffffff;
+  background-color: #000000;
 }
 
 .medium-container {
@@ -108,8 +108,8 @@ body {
   font-weight: 700;
   margin-bottom: 40px;
   padding-bottom: 12px;
-  border-bottom: 2px solid #000000;
-  color: #000000;
+  border-bottom: 2px solid #262626;
+  color: #ffffff;
 }
 
 /* Featured Section */
@@ -127,7 +127,7 @@ body {
   align-items: flex-start;
   gap: 32px;
   padding-bottom: 40px;
-  border-bottom: 1px solid #e6e6e6;
+  border-bottom: 1px solid #262626;
 }
 
 .featured-article:last-child {
@@ -166,11 +166,11 @@ body {
   height: 36px;
   border-radius: 50%;
   object-fit: cover;
-  background-color: #f0f0f0;
+  background-color: #171717;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #666666;
+  color: #a3a3a3;
 }
 
 .author-details {
@@ -182,12 +182,12 @@ body {
 .author-name {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #000000;
+  color: #ffffff;
 }
 
 .article-meta {
   font-size: 0.75rem;
-  color: #666666;
+  color: #a3a3a3;
 }
 
 .featured-title {
@@ -199,7 +199,7 @@ body {
 
 .featured-title a {
   text-decoration: none;
-  color: #000000;
+  color: #ffffff;
   transition: color 0.3s ease;
 }
 
@@ -209,7 +209,7 @@ body {
 
 .featured-preview {
   font-size: 1rem;
-  color: #555555;
+  color: #a3a3a3;
   line-height: 1.6;
   margin-bottom: 16px;
 }
@@ -221,8 +221,8 @@ body {
 }
 
 .tag {
-  background-color: #f0f0f0;
-  color: #000000;
+  background-color: #171717;
+  color: #ffffff;
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 0.75rem;
@@ -240,7 +240,7 @@ body {
   align-items: center;
   gap: 6px;
   font-size: 0.875rem;
-  color: #666666;
+  color: #a3a3a3;
 }
 
 /* Stories Section */
@@ -255,8 +255,8 @@ body {
 }
 
 .story-card {
-  background-color: #ffffff;
-  border: 1px solid #e6e6e6;
+  background-color: #0a0a0a;
+  border: 1px solid #262626;
   border-radius: 10px;
   overflow: hidden;
   transition: all 0.3s ease;
@@ -267,7 +267,7 @@ body {
 .story-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-  border-color: #cccccc;
+  border-color: #525252;
 }
 
 .story-image {
@@ -298,17 +298,17 @@ body {
 
 .story-title a {
   text-decoration: none;
-  color: #000000;
+  color: #ffffff;
   transition: color 0.3s ease;
 }
 
 .story-title a:hover {
-  color: #666666;
+  color: #a3a3a3;
 }
 
 .story-preview {
   font-size: 0.9rem;
-  color: #555555;
+  color: #a3a3a3;
   line-height: 1.6;
   margin-bottom: 20px;
   flex-grow: 1;
@@ -321,7 +321,7 @@ body {
 }
 
 .category-tag {
-  background-color: #000000;
+  background-color: #262626;
   color: #ffffff;
   padding: 4px 12px;
   border-radius: 20px;
@@ -337,9 +337,9 @@ body {
 }
 
 .load-more-btn {
-  background-color: #000000;
-  color: #ffffff;
-  border: 2px solid #000000;
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #ffffff;
   padding: 12px 32px;
   border-radius: 50px;
   font-size: 1rem;
@@ -352,7 +352,7 @@ body {
 }
 
 .load-more-btn:hover:not(:disabled) {
-  background-color: #ffffff;
+  background-color: #e5e5e5;
   color: #000000;
   transform: translateY(-2px);
 }

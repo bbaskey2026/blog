@@ -46,8 +46,7 @@ code {
 /* Tablet & Mobile adjustments */
 @media (max-width: 768px) {
   .create-blog-container,
-  .login-container,
-  .register-container,
+  .auth-container,
   .auth-card {
     width: 100% !important;
     max-width: 100% !important;
